@@ -1,0 +1,74 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 222: a quarter-power upper bound and unbounded gaps"
+  description: "An explicit quarter-power bound on gaps between consecutive sums of two squares, together with qualitative gap unboundedness."
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B05", "11E25"]
+sources:
+  - title: "On numbers which can be expressed as a sum of two squares"
+    authors: ["R. P. Bambah", "S. Chowla"]
+    type: "article"
+    location: "Proc. Nat. Inst. Sci. India 13 (1947), 101–103; theorem on p. 103"
+    id: "https://insa.nic.in/writereaddata/UpLoadedFiles/PINSA/Vol13_1947_2_Art05.pdf"
+    relationship: "adapts"
+    note: "Uses the same two successive square-root approximations for the exponent, but does not prove the paper's sharper explicit constant."
+  - title: "Some problems and results in elementary number theory"
+    authors: ["Paul Erdős"]
+    type: "article"
+    location: "Publ. Math. Debrecen 2 (1951), 103–109; pp. 103–104"
+    id: "https://old.renyi.hu/~p_erdos/1951-13.pdf"
+    relationship: "background"
+    note: "Records Turán's quantitative lower bound and proves a stronger one; this package proves only unboundedness via congruences."
+  - title: "Formal Conjectures pull request 6785"
+    type: "formalization"
+    authors: ["AItoBit"]
+    id: "https://github.com/AItoBit/formal-conjectures/blob/5fc3977ba5bf5b8ca2ee699c2541b1e883db7fdf/FormalConjectures/ErdosProblems/222.lean"
+    relationship: "adapts"
+    license: "Apache-2.0"
+status:
+  scope: "An explicit quarter-power gap upper bound, its Big-O consequence, and qualitative unboundedness. Quantitative lower bounds and the open problem about optimal upper bounds are excluded."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "Packaged the public Lean code into separate Challenge and Solution modules with identical independently declared definitions."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud computer"
+      prompting_notes: "Preserve exact statements and proof bodies; exclude unproved quantitative lower bounds."
+  spend_usd: "not tracked"
+  notes: "Describes the port, not the workflow used for the original proof."
+fidelity:
+  divergences: "The upper bound preserves the published exponent, not the sharper constant; it is a natural-input consecutive-gap bound. The enumeration starts at 0. Unboundedness is qualitative and does not imply a rate."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Compared with the primary scans and the immutable Lean source. The standalone build and three standard-axiom checks pass on the pinned Lean toolchain; independent Comparator replay and mathematical review are not claimed."
+alignment:
+  namespace: "Erdos222"
+  statements:
+    - source: "Bambah–Chowla (1947), p. 103"
+      lean: "Erdos222.sumTwoSq_gap_le"
+      module: "Solution"
+      status: "adapted"
+      note: "Explicit all-index natural-input bound with different constants."
+    - source: "Bambah–Chowla (1947), p. 103"
+      lean: "Erdos222.sumTwoSq_gap_isBigO"
+      module: "Solution"
+      status: "proved"
+      note: "The same quarter-power order of growth."
+    - source: "Erdős (1951), p. 103, lower-bound discussion"
+      lean: "Erdos222.sumTwoSq_gap_unbounded"
+      module: "Solution"
+      status: "partial"
+      note: "A weak consequence of the historical quantitative lower bounds."
+acknowledgements: "Lean, Mathlib, the Formal Conjectures authors, R. P. Bambah, S. Chowla, Paul Turán, and Paul Erdős."

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos222.sumTwoSq_gap_le",
+    "Erdos222.sumTwoSq_gap_isBigO",
+    "Erdos222.sumTwoSq_gap_unbounded"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
